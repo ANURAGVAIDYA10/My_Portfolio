@@ -879,16 +879,19 @@
 @media (max-width: 640px) {
   .section-panel {
     min-height: auto;
-    padding: 72px 14px;
+    padding: 72px 8px;
   }
 
   .hero {
-    padding-top: 14px;
+    padding-top: 10px;
+    overflow: hidden;
   }
 
   .hero-card {
     min-height: calc(100svh - 28px);
-    padding: 14px;
+    width: 100%;
+    max-width: 100%;
+    padding: 12px;
   }
 
   .flying-logo-field {
@@ -921,7 +924,10 @@
   }
 
   .navbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
     gap: 10px;
+    width: 100%;
   }
 
   .logo {
@@ -930,23 +936,51 @@
   }
 
   .nav-actions {
-    margin-left: auto;
+    min-width: 0;
+    margin-left: 0;
+    justify-content: flex-end;
+    gap: 8px;
   }
 
   .cv-btn,
   .download-cv-btn {
     min-height: 40px;
-    padding: 0 14px;
+    min-width: 0;
+    padding: 0 12px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .download-cv-btn {
+    flex: 1 1 auto;
+    max-width: 156px;
+  }
+
+  .cv-btn {
+    flex: 0 1 auto;
+  }
+
+  .nav-links {
+    grid-column: 1 / -1;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    overflow: visible;
+    gap: 0;
   }
 
   .nav-links a {
+    width: 100%;
     min-height: 38px;
-    padding: 0 11px;
-    font-size: 0.86rem;
+    padding: 0 4px;
+    font-size: 0.78rem;
+    text-align: center;
   }
 
   .hero-content {
+    width: 100%;
     gap: 14px;
+    overflow: hidden;
   }
 
   .profile-container {
@@ -964,8 +998,25 @@
     top: 8%;
   }
 
+  .hero-title {
+    width: 100%;
+    font-size: clamp(2.7rem, 13vw, 3.2rem);
+    line-height: 0.98;
+    text-wrap: balance;
+  }
+
   .hero-subtitle {
+    width: 100%;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
     line-height: 1.6;
+    overflow-wrap: anywhere;
+  }
+
+  .hero-description {
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.72;
   }
 
   .section-divider {
